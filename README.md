@@ -2,8 +2,6 @@
 
 一件"画线即作曲"的网页可视化乐器：在纸上画线，播放头从左往右扫过，碰到线条就发声——线越高音越高，颜色就是乐器。
 
-> 玩法与界面布局参考了 [playmusictheory.net/play](https://playmusictheory.net/play)（作者 Tala Rae Schlossberg）；本项目的代码、文字、配色与图标均为独立编写。
-
 ## 马上试试
 
 下载 [`最终成品/形声.html`](最终成品/形声.html)，用 Chrome 或 Edge 双击打开即可。
@@ -60,6 +58,5 @@ python build.py
 
 ## 致谢
 
-- 玩法灵感：[playmusictheory.net/play](https://playmusictheory.net/play)
 - 照片描线的思路参考 [LingDong-/linedraw](https://github.com/LingDong-/linedraw)（MIT），代码为独立实现
 - 示例曲为公有领域曲目和原创作品
