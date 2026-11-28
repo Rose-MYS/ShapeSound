@@ -5,6 +5,7 @@
 
 用法：在本文件夹里运行  python build.py
 """
+import argparse
 import re
 from pathlib import Path
 
@@ -16,7 +17,7 @@ def read(rel):
     return (SRC / rel).read_text(encoding='utf-8')
 
 
-def build():
+def build(output=OUT, *, pages=False):
     html = read('index.html')
 
     # <link rel="stylesheet" href="xxx.css">  →  <style>…</style>
@@ -35,10 +36,17 @@ def build():
     stamp = '<!-- 本文件由 工作文件/shapesound/build.py 自动生成，请不要直接修改；改源文件后重新运行 build.py -->\n'
     html = html.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + stamp, 1)
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(html, encoding='utf-8', newline='\n')
-    print(f'已生成 {OUT}（{n_css} 个样式、{n_js} 个脚本，{OUT.stat().st_size // 1024} KB）')
+    if pages:
+        analytics = '<script data-goatcounter="https://rose-mys.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+        html = html.replace('</head>', analytics + '\n</head>', 1)
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(html, encoding='utf-8', newline='\n')
+    print(f'已生成 {output}（{n_css} 个样式、{n_js} 个脚本，{output.stat().st_size // 1024} KB）')
 
 
 if __name__ == '__main__':
-    build()
+    parser = argparse.ArgumentParser(description="生成形声单文件")
+    parser.add_argument("--pages", action="store_true", help="生成带访问统计的 GitHub Pages 版本")
+    args = parser.parse_args()
+    build(SRC.parent.parent / "docs" / "index.html" if args.pages else OUT, pages=args.pages)
